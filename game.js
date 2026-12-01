@@ -246,7 +246,7 @@ const GAME_DATA = {
 		{
 			word: "KALEIDOSCOPE",
 			subject: "butterflies",
-			fact: "Monarch butterflies migrate 4,800 k across North America, pollinating wildflowers along the way."
+			fact: "Monarch butterflies migrate 4,800 km across North America, pollinating wildflowers along the way."
 		},
 		{
 			word: "KETTLE",
@@ -254,19 +254,19 @@ const GAME_DATA = {
 			fact: "During migration, thousands of hawks circle together in rising warm air currents called kettles."
 		},
 		{
-			word: "MURMATION",
+			word: "MURMURATION",
 			subject: "starlings",
 			fact: "Starlings eat huge quantities of leatherjacket grubs and soil pests across grasslands."
 		},
 		{
 			word: "EXALTATION",
 			subject: "larks",
-			facts: "Skylarks indicate healthy, chemical-free wildflower meadows and sustainable farmland."
+			fact: "Skylarks indicate healthy, chemical-free wildflower meadows and sustainable farmland."
 		},
 		{
 			word: "CHARM",
 			subject: "hummingbirds",
-			fact: "Hummingbirds co-evolved with tubular red and orange flowers transferring pollen on their foreheads."
+			fact: "Hummingbirds co-evolved with tubular red and orange flowers, transferring pollen on their foreheads."
 		},
 		{
 			word: "COLONY",
@@ -286,7 +286,7 @@ const GAME_DATA = {
 		{
 			word: "SKEIN",
 			subject: "geese",
-			fact: "Migrating geese transport wetland plant seeds across continents on their features and feet."
+			fact: "Migrating geese transport wetland plant seeds across continents on their feathers and feet."
 		},
 	],
 };
@@ -612,6 +612,7 @@ class ShiftGame {
 		// Buttons 
 		this.catLandBtn = document.getElementById('catLandBtn');
 		this.catAquaticBtn = document.getElementById('catAquaticBtn');
+		this.catAerialBtn.addEventListener('click', () => this.switchCategory('AERIAL'));
 		this.keyboardKeys = document.querySelectorAll('.key-btn');
 		
 		// Modal elements 
@@ -632,6 +633,7 @@ class ShiftGame {
 		// Category toggles 
 		this.catLandBtn.addEventListener('click', () => this.switchCategory('LAND'));
 		this.catAquaticBtn.addEventListener('click', () => this.switchCategory('AQUATIC'));
+		this.catAerialBtn.addEventListener('click', () => this.switchCategory('AERIAL'));
 		
 		// Screen Keyboard 
 		this.keyboardKeys.forEach(btn => {
@@ -665,11 +667,18 @@ class ShiftGame {
 		if (cat === 'LAND') {
 			this.catLandBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white shadow-md hover:bg-emerald-500 transition";
 			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
+			this.catAerialBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
 			this.categoryBadge.innerText = "Land Animals Collective";
-		} else {
+		} else if (cat === 'AQUATIC') {
 			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-cyan-600 text-white shadow-md hover:bg-cyan-500 transition";
 			this.catLandBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
+			this.catAerialBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
 			this.categoryBadge.innerText = "Aquatic Animals Collective";
+		} else {
+			this.catAerialBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-sky-600 text-white shadow-md hover:bg-sky-500 transition";
+			this.catLandBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
+			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
+			this.categoryBadge.innerText = "Aerial Animals Collective";
 		}
 		
 		this.streak = 0;
