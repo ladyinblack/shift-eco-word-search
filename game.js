@@ -96,7 +96,7 @@ const GAME_DATA = {
 		{
 			word: "PRIDE",
 			subject: "lions",
-			fact: "As top predators, lion prides prevent herbivore overgrazing, protecting vegeetation and riverbanks from erosion."
+			fact: "As top predators, lion prides prevent herbivore overgrazing, protecting vegetation and riverbanks from erosion."
 		},
 		{
 			word: "QUIVER",
@@ -118,7 +118,7 @@ const GAME_DATA = {
 		{
 			word: "BASK",
 			subject: "crocodiles",
-			facto: "Crocodiles create deep 'croc holes' during droughts, providing essential water reserves for hundreds of wildlife species."
+			fact: "Crocodiles create deep 'croc holes' during droughts, providing essential water reserves for hundreds of wildlife species."
 		},
 		{
 			word: "BATTERY",
@@ -234,7 +234,7 @@ const GAME_DATA = {
 		{
 			word: "TROUPE",
 			subject: "goldfish",
-			fact: "Wild carps and goldfish clean aquatic vgetation, but should never be released into non-native waterways!" 
+			fact: "Wild carps and goldfish clean aquatic vegetation, but should never be released into non-native waterways!" 
 		},
 	],
 	AERIAL: [
@@ -357,7 +357,7 @@ class SoundFX {
 			return;
 		const notes = [523.25, 659.25, 783.99, 1046.50];
 		notes.forEach((freq, i) => {
-			const now = this.ctx.currentTime + (i + 0.1);
+			const now = this.ctx.currentTime + (i * 0.1);
 			const osc = this.ctx.createOscillator();
 			const gain = this.ctx.createGain();
 			
@@ -413,7 +413,7 @@ class EcoCanvas {
 				y: Math.random() * window.innerHeight,
 				size: Math.random() * 4 + 2,
 				speedX: (Math.random() - 0.5) * 1.5,
-				speedY: Math.random() + 1. + 0.5,
+				speedY: Math.random() * 1 + 0.5,
 				angle: Math.random() * Math.PI * 2,
 				rotSpeed: (Math.random() - 0.5) * 0.05
 			});
@@ -474,7 +474,7 @@ class EcoCanvas {
 		this.ctx.beginPath();
 		this.ctx.moveTo(0, h);
 		for (let x = 0; x <= w; x += 50) {
-			const y = h * 0.65 + Math.sin(x + 0.003 + this.time * 0.5) * 20;
+			const y = h * 0.65 + Math.sin(x * 0.003 + this.time * 0.5) * 20;
 			this.ctx.lineTo(x, y);
 		}
 		this.ctx.lineTo(w, h);
@@ -482,7 +482,7 @@ class EcoCanvas {
 		const rH1 = Math.floor(35 * (1 - r) + 4 * r);
 		const gH1 = Math.floor(40 * (1 - r) + 90 * r);
 		const bH1 = Math.floor(45 * (1 - r) + 65 * r);
-		this.ctx.fillStyle = `rgb(R{rH1}, ${gH1}, ${bH1}`;
+		this.ctx.fillStyle = `rgb(${rH1}, ${gH1}, ${bH1})`;
 		this.ctx.fill();
 		
 		// Draw Windmills on clean state, Smokestacks on polluted state 
@@ -535,12 +535,12 @@ class EcoCanvas {
 		this.ctx.beginPath();
 		this.ctx.moveTo(0, h);
 		for (let x = 0; x <= w; x += 30) {
-			const y = h * 0.78 + Math.cos(x + 0.005 + this.time) * 25;
+			const y = h * 0.78 + Math.cos(x * 0.005 + this.time) * 25;
 			this.ctx.lineTo(x, y);
 		}
 		this.ctx.lineTo(w, h);
 		const rH2 = Math.floor(25 * (1 - r) + 16 * r);
-		const gH2 = Math.floor(30 * (1 - r) + 126 * r);
+		const gH2 = Math.floor(30 * (1 - r) + 125 * r);
 		const bH2 = Math.floor(35 * (1 - r) + 80 * r);
 		this.ctx.fillStyle = `rgb(${rH2}, ${gH2}, ${bH2})`;
 		this.ctx.fill();
@@ -566,7 +566,7 @@ class EcoCanvas {
 			if (r < 0.5) {
 				// Dark Smog / Ash Particle 
 				const smogAlpha = (0.5 - r) * 1.2;
-				this.ctx.fillStyle = `rgba(100, 116, 139, R{smogAlpha})`;
+				this.ctx.fillStyle = `rgba(100, 116, 139, ${smogAlpha})`;
 				this.ctx.beginPath();
 				this.ctx.arc(0, 0, p.size * 1.5, 0, Math.PI * 2);
 				this.ctx.fill();
@@ -664,7 +664,7 @@ class ShiftGame {
 		
 		if (cat === 'LAND') {
 			this.catLandBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white shadow-md hover:bg-emerald-500 transition";
-			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 text-white shadow-md hover:bg-emerald-500 transition";
+			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300 transition";
 			this.categoryBadge.innerText = "Land Animals Collective";
 		} else {
 			this.catAquaticBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-cyan-600 text-white shadow-md hover:bg-cyan-500 transition";
@@ -770,7 +770,7 @@ class ShiftGame {
 		this.gaugePercent.innerText = `${percentage}% HEALTHY`;
 		
 		if (percentage > 60) {
-			this.ecoGauge.className = "guage-fill h-full bg-emerald-500 rounded-full";
+			this.ecoGauge.className = "gauge-fill h-full bg-emerald-500 rounded-full";
 			this.gaugePercent.className = "text-emerald-600 font-bold";
 		} else if (percentage > 30) {
 			this.ecoGauge.className = "gauge-fill h-full bg-amber-500 rounded-full";
